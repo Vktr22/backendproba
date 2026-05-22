@@ -8,6 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class Kategoria extends Model
 {
     use HasFactory;
+
     protected $table = 'kategoriak';
+
     protected $fillable = ['nev'];
+
+    public function receptek()
+    {
+        return $this->hasMany(Recept::class, 'kat_id');
+    }
 }
